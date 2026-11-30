@@ -160,6 +160,8 @@ export interface Config {
     media: Media;
     folders: Folder;
     tags: Tag;
+    ngos: Ngo;
+    'food-donations': FoodDonation;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -172,6 +174,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
+    ngos: NgosSelect<false> | NgosSelect<true>;
+    'food-donations': FoodDonationsSelect<false> | FoodDonationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -327,6 +331,70 @@ export interface Tag {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ngos".
+ */
+export interface Ngo {
+  id: string;
+  name: string;
+  contactName: string;
+  email: string;
+  phone: string;
+  /**
+   * City, neighbourhoods, or delivery radius this NGO can serve.
+   */
+  serviceArea: string;
+  /**
+   * Accepted food types, capacity, and any handling restrictions.
+   */
+  foodPreferences?: string | null;
+  active?: boolean | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "food-donations".
+ */
+export interface FoodDonation {
+  id: string;
+  donorName: string;
+  organizationName?: string | null;
+  donorType: 'restaurant' | 'grocery' | 'caterer' | 'household' | 'community';
+  phone: string;
+  email?: string | null;
+  foodType: 'cooked-meals' | 'fresh-produce' | 'bakery' | 'groceries' | 'mixed';
+  quantity: number;
+  quantityUnit: 'meals' | 'kg' | 'boxes' | 'trays';
+  pickupWindow: string;
+  pickupAddress: string;
+  /**
+   * Packaging, allergens, storage, or access instructions.
+   */
+  notes?: string | null;
+  status: 'new' | 'contacted' | 'scheduled' | 'collected' | 'delivered' | 'cancelled';
+  matchedNgo?: (string | null) | Ngo;
+  internalNotes?: string | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -364,6 +432,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tags';
         value: string | Tag;
+      } | null)
+    | ({
+        relationTo: 'ngos';
+        value: string | Ngo;
+      } | null)
+    | ({
+        relationTo: 'food-donations';
+        value: string | FoodDonation;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -513,6 +589,47 @@ export interface TagsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ngos_select".
+ */
+export interface NgosSelect<T extends boolean = true> {
+  name?: T;
+  contactName?: T;
+  email?: T;
+  phone?: T;
+  serviceArea?: T;
+  foodPreferences?: T;
+  active?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "food-donations_select".
+ */
+export interface FoodDonationsSelect<T extends boolean = true> {
+  donorName?: T;
+  organizationName?: T;
+  donorType?: T;
+  phone?: T;
+  email?: T;
+  foodType?: T;
+  quantity?: T;
+  quantityUnit?: T;
+  pickupWindow?: T;
+  pickupAddress?: T;
+  notes?: T;
+  status?: T;
+  matchedNgo?: T;
+  internalNotes?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -594,7 +711,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'admins' | 'media' | 'folders' | 'tags';
+    relatedCollection: 'admins' | 'media' | 'folders' | 'tags' | 'ngos' | 'food-donations';
     where?:
       | {
           [k: string]: unknown;
@@ -616,7 +733,7 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags')[] | null;
+    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags' | 'ngos' | 'food-donations')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

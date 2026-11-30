@@ -1,4 +1,25 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'DM Serif Display', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: #ef9f35;
+    color: #153c30;
+  }
+}
 
 .figma-custom-code-fragment {
   display: contents;
@@ -14,7 +35,9 @@
   background: #111827;
   color: #fff;
   padding: 8px 12px;
-  font: 600 14px/1.2 system-ui, sans-serif;
+  font:
+    600 14px/1.2 system-ui,
+    sans-serif;
   text-decoration: none;
 }
 

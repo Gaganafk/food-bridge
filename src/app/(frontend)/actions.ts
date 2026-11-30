@@ -1,0 +1,96 @@
+'use server'
+
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
+export type DonationFormState = {
+  success: boolean
+  message: string
+  errors?: Record<string, string>
+}
+
+const text = (formData: FormData, key: string, maxLength: number) => {
+  const value = formData.get(key)
+  return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
+}
+
+const allowedDonorTypes = ['restaurant', 'grocery', 'caterer', 'household', 'community']
+const allowedFoodTypes = ['cooked-meals', 'fresh-produce', 'bakery', 'groceries', 'mixed']
+const allowedUnits = ['meals', 'kg', 'boxes', 'trays']
+
+export async function submitDonation(
+  _previousState: DonationFormState,
+  formData: FormData,
+): Promise<DonationFormState> {
+  if (text(formData, 'website', 200)) {
+    return { success: true, message: 'Thank you. Your offer has been received.' }
+  }
+
+  const donorName = text(formData, 'donorName', 100)
+  const organizationName = text(formData, 'organizationName', 120)
+  const donorType = text(formData, 'donorType', 30)
+  const phone = text(formData, 'phone', 30)
+  const email = text(formData, 'email', 160)
+  const foodType = text(formData, 'foodType', 30)
+  const quantityUnit = text(formData, 'quantityUnit', 20)
+  const pickupAddress = text(formData, 'pickupAddress', 500)
+  const notes = text(formData, 'notes', 800)
+  const quantity = Number(formData.get('quantity'))
+  const pickupWindowValue = text(formData, 'pickupWindow', 50)
+  const pickupWindow = new Date(pickupWindowValue)
+
+  const errors: Record<string, string> = {}
+  if (donorName.length < 2) errors.donorName = 'Please enter your name.'
+  if (!allowedDonorTypes.includes(donorType)) errors.donorType = 'Choose a donor type.'
+  if (!/^[+\d][\d\s()-]{6,29}$/.test(phone)) errors.phone = 'Enter a valid phone number.'
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter a valid email.'
+  if (!allowedFoodTypes.includes(foodType)) errors.foodType = 'Choose a food type.'
+  if (!Number.isFinite(quantity) || quantity < 1 || quantity > 100000) {
+    errors.quantity = 'Enter a quantity greater than zero.'
+  }
+  if (!allowedUnits.includes(quantityUnit)) errors.quantityUnit = 'Choose a unit.'
+  if (Number.isNaN(pickupWindow.getTime()) || pickupWindow.getTime() < Date.now() - 300000) {
+    errors.pickupWindow = 'Choose a future pickup time.'
+  }
+  if (pickupAddress.length < 8) errors.pickupAddress = 'Enter the full pickup address.'
+
+  if (Object.keys(errors).length > 0) {
+    return {
+      success: false,
+      message: 'Please check the highlighted fields.',
+      errors,
+    }
+  }
+
+  try {
+    const payload = await getPayload({ config })
+    await payload.create({
+      collection: 'food-donations',
+      overrideAccess: false,
+      data: {
+        donorName,
+        organizationName: organizationName || undefined,
+        donorType: donorType as 'restaurant',
+        phone,
+        email: email || undefined,
+        foodType: foodType as 'cooked-meals',
+        quantity,
+        quantityUnit: quantityUnit as 'meals',
+        pickupWindow: pickupWindow.toISOString(),
+        pickupAddress,
+        notes: notes || undefined,
+        status: 'new',
+      },
+    })
+
+    return {
+      success: true,
+      message: 'Your food offer is in. Our rescue team will call you shortly to confirm pickup.',
+    }
+  } catch {
+    return {
+      success: false,
+      message: 'We could not submit your offer right now. Please try again in a moment.',
+    }
+  }
+}
