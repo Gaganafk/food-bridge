@@ -179,9 +179,13 @@ export function DonationForm() {
             label="Pin the pickup point"
             latitudeName="pickupLatitude"
             longitudeName="pickupLongitude"
+            mapLinkName="pickupMapLink"
           />
           {state.errors?.pickupLocation && (
             <span className="mt-1 block text-xs text-red-700">{state.errors.pickupLocation}</span>
+          )}
+          {state.errors?.pickupMapLink && (
+            <span className="mt-1 block text-xs text-red-700">{state.errors.pickupMapLink}</span>
           )}
         </div>
         <label className="text-sm font-semibold text-[#24483e] sm:col-span-2">

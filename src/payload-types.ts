@@ -527,11 +527,19 @@ export interface FoodDonation {
    */
   pickupLongitude?: number | null;
   /**
+   * Optional Google Maps or OpenStreetMap link supplied by the donor.
+   */
+  pickupMapLink?: string | null;
+  /**
    * Confirmed NGO or community drop-off location.
    */
   dropAddress?: string | null;
   dropLatitude?: number | null;
   dropLongitude?: number | null;
+  /**
+   * Google Maps or OpenStreetMap link for the confirmed drop-off.
+   */
+  dropMapLink?: string | null;
   /**
    * Packaging, allergens, storage, or access instructions.
    */
@@ -640,6 +648,10 @@ export interface Report {
   locationAddress?: string | null;
   latitude?: number | null;
   longitude?: number | null;
+  /**
+   * Optional Google Maps or OpenStreetMap link for the reported location.
+   */
+  locationMapLink?: string | null;
   status: 'open' | 'in-review' | 'resolved' | 'closed';
   resolutionNotes?: string | null;
   createdBy?:
@@ -963,9 +975,11 @@ export interface FoodDonationsSelect<T extends boolean = true> {
   pickupAddress?: T;
   pickupLatitude?: T;
   pickupLongitude?: T;
+  pickupMapLink?: T;
   dropAddress?: T;
   dropLatitude?: T;
   dropLongitude?: T;
+  dropMapLink?: T;
   notes?: T;
   donorAccount?: T;
   status?: T;
@@ -1017,6 +1031,7 @@ export interface ReportsSelect<T extends boolean = true> {
   locationAddress?: T;
   latitude?: T;
   longitude?: T;
+  locationMapLink?: T;
   status?: T;
   resolutionNotes?: T;
   createdBy?: T;

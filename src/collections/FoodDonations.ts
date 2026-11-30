@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { validateMapLink } from '@/lib/map-links'
 
 const staffOnly = ({ req }: { req: { user?: { collection?: string } | null } }) =>
   req.user?.collection === 'admins'
@@ -26,6 +27,7 @@ export const FoodDonations: CollectionConfig = {
           data.dropAddress = null
           data.dropLatitude = null
           data.dropLongitude = null
+          data.dropMapLink = null
           data.donorAccount =
             req.user?.collection === 'users' && req.user.role === 'donor' ? req.user.id : null
         }
@@ -132,6 +134,15 @@ export const FoodDonations: CollectionConfig = {
       },
     },
     {
+      name: 'pickupMapLink',
+      type: 'text',
+      maxLength: 1000,
+      validate: validateMapLink,
+      admin: {
+        description: 'Optional Google Maps or OpenStreetMap link supplied by the donor.',
+      },
+    },
+    {
       name: 'dropAddress',
       type: 'textarea',
       maxLength: 500,
@@ -161,6 +172,19 @@ export const FoodDonations: CollectionConfig = {
       access: {
         create: staffOnly,
         update: staffOnly,
+      },
+    },
+    {
+      name: 'dropMapLink',
+      type: 'text',
+      maxLength: 1000,
+      validate: validateMapLink,
+      access: {
+        create: staffOnly,
+        update: staffOnly,
+      },
+      admin: {
+        description: 'Google Maps or OpenStreetMap link for the confirmed drop-off.',
       },
     },
     {

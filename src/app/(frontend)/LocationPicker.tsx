@@ -5,17 +5,23 @@ import { useState } from 'react'
 type LocationPickerProps = {
   latitudeName: string
   longitudeName: string
+  mapLinkName: string
   label?: string
 }
 
 export function LocationPicker({
   latitudeName,
   longitudeName,
+  mapLinkName,
   label = 'Pin this location',
 }: LocationPickerProps) {
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null)
+  const [placeQuery, setPlaceQuery] = useState('')
   const [status, setStatus] = useState('')
   const [loading, setLoading] = useState(false)
+  const searchUrl = placeQuery.trim()
+    ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(placeQuery.trim())}`
+    : undefined
 
   const captureLocation = () => {
     if (!navigator.geolocation) {
@@ -93,6 +99,42 @@ export function LocationPicker({
           </a>
         </div>
       )}
+      <div className="mt-4 border-t border-[#d9ded4] pt-4">
+        <label className="text-xs font-bold text-[#24483e]">
+          Search for a place
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+            <input
+              className="min-w-0 flex-1 rounded-xl border border-[#d9d8c9] bg-white px-3 py-2.5 text-sm text-[#19362f] outline-none transition placeholder:text-[#8b9288] focus:border-[#ef9f35] focus:ring-4 focus:ring-[#ef9f35]/15"
+              onChange={(event) => setPlaceQuery(event.target.value)}
+              placeholder="Area, landmark, or full address"
+              type="search"
+              value={placeQuery}
+            />
+            <a
+              aria-disabled={!searchUrl}
+              className={`inline-flex items-center justify-center rounded-full px-4 py-2.5 text-xs font-extrabold transition ${
+                searchUrl
+                  ? 'bg-white text-[#176548] ring-1 ring-[#cbd6cc] hover:bg-[#e9f2e8]'
+                  : 'pointer-events-none bg-[#e5e8e2] text-[#909890]'
+              }`}
+              href={searchUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              Search map
+            </a>
+          </div>
+        </label>
+        <label className="mt-4 block text-xs font-bold text-[#24483e]">
+          Map link <span className="font-normal text-[#758078]">(optional)</span>
+          <input
+            className="mt-2 w-full rounded-xl border border-[#d9d8c9] bg-white px-3 py-2.5 text-sm text-[#19362f] outline-none transition placeholder:text-[#8b9288] focus:border-[#ef9f35] focus:ring-4 focus:ring-[#ef9f35]/15"
+            name={mapLinkName}
+            placeholder="Paste a Google Maps or OpenStreetMap link"
+            type="url"
+          />
+        </label>
+      </div>
     </div>
   )
 }

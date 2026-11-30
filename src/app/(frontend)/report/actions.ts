@@ -3,6 +3,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { appAuth } from '@/lib/app-auth'
+import { isHttpMapLink } from '@/lib/map-links'
 
 export type ReportFormState = {
   success: boolean
@@ -30,6 +31,7 @@ export async function submitReport(
   const description = clean(formData, 'description', 2000)
   const contactEmail = clean(formData, 'contactEmail', 160).toLowerCase()
   const locationAddress = clean(formData, 'locationAddress', 500)
+  const locationMapLink = clean(formData, 'locationMapLink', 1000)
   const latitudeValue = clean(formData, 'latitude', 30)
   const longitudeValue = clean(formData, 'longitude', 30)
   const latitude = latitudeValue ? Number(latitudeValue) : undefined
@@ -61,6 +63,9 @@ export async function submitReport(
   ) {
     errors.location = 'Please capture the location again.'
   }
+  if (locationMapLink && !isHttpMapLink(locationMapLink)) {
+    errors.locationMapLink = 'Enter a valid Google Maps or OpenStreetMap link.'
+  }
 
   if (Object.keys(errors).length > 0) {
     return { success: false, message: 'Please check the highlighted fields.', errors }
@@ -78,6 +83,7 @@ export async function submitReport(
         description,
         contactEmail: contactEmail || user?.email || undefined,
         locationAddress: locationAddress || undefined,
+        locationMapLink: locationMapLink || undefined,
         latitude,
         longitude,
         status: 'open',

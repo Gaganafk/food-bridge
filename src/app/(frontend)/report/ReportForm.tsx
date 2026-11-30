@@ -125,9 +125,13 @@ export function ReportForm() {
             label="Pin the location involved"
             latitudeName="latitude"
             longitudeName="longitude"
+            mapLinkName="locationMapLink"
           />
           {state.errors?.location && (
             <span className="mt-1 block text-xs text-red-700">{state.errors.location}</span>
+          )}
+          {state.errors?.locationMapLink && (
+            <span className="mt-1 block text-xs text-red-700">{state.errors.locationMapLink}</span>
           )}
         </div>
       </div>

@@ -3,6 +3,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { appAuth } from '@/lib/app-auth'
+import { isHttpMapLink } from '@/lib/map-links'
 
 export type DonationFormState = {
   success: boolean
@@ -37,6 +38,7 @@ export async function submitDonation(
   const pickupAddress = text(formData, 'pickupAddress', 500)
   const pickupLatitudeValue = text(formData, 'pickupLatitude', 30)
   const pickupLongitudeValue = text(formData, 'pickupLongitude', 30)
+  const pickupMapLink = text(formData, 'pickupMapLink', 1000)
   const pickupLatitude = pickupLatitudeValue ? Number(pickupLatitudeValue) : undefined
   const pickupLongitude = pickupLongitudeValue ? Number(pickupLongitudeValue) : undefined
   const notes = text(formData, 'notes', 800)
@@ -72,6 +74,9 @@ export async function submitDonation(
   ) {
     errors.pickupLocation = 'Please capture the location again.'
   }
+  if (pickupMapLink && !isHttpMapLink(pickupMapLink)) {
+    errors.pickupMapLink = 'Enter a valid Google Maps or OpenStreetMap link.'
+  }
 
   if (Object.keys(errors).length > 0) {
     return {
@@ -101,6 +106,7 @@ export async function submitDonation(
         pickupAddress,
         pickupLatitude,
         pickupLongitude,
+        pickupMapLink: pickupMapLink || undefined,
         notes: notes || undefined,
         status: 'new',
       },

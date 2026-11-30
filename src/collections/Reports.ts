@@ -1,4 +1,5 @@
 import type { CollectionBeforeValidateHook, CollectionConfig } from 'payload'
+import { validateMapLink } from '@/lib/map-links'
 
 const staffOnly = ({ req }: { req: { user?: { collection?: string } | null } }) =>
   req.user?.collection === 'admins'
@@ -95,6 +96,15 @@ export const Reports: CollectionConfig = {
       type: 'number',
       min: -180,
       max: 180,
+    },
+    {
+      name: 'locationMapLink',
+      type: 'text',
+      maxLength: 1000,
+      validate: validateMapLink,
+      admin: {
+        description: 'Optional Google Maps or OpenStreetMap link for the reported location.',
+      },
     },
     {
       name: 'status',
