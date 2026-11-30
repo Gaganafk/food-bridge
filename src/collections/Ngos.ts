@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
-const staffOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
+const staffOnly = ({ req }: { req: { user?: { collection?: string } | null } }) =>
+  req.user?.collection === 'admins'
 
 export const Ngos: CollectionConfig = {
   slug: 'ngos',

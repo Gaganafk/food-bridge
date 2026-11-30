@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
-const staffOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
+const staffOnly = ({ req }: { req: { user?: { collection?: string } | null } }) =>
+  req.user?.collection === 'admins'
 
 export const FoodDonations: CollectionConfig = {
   slug: 'food-donations',
@@ -18,10 +19,12 @@ export const FoodDonations: CollectionConfig = {
   hooks: {
     beforeValidate: [
       ({ data, operation, req }) => {
-        if (operation === 'create' && !req.user && data) {
+        if (operation === 'create' && data) {
           data.status = 'new'
           data.matchedNgo = null
           data.internalNotes = null
+          data.donorAccount =
+            req.user?.collection === 'users' && req.user.role === 'donor' ? req.user.id : null
         }
         return data
       },
@@ -113,6 +116,18 @@ export const FoodDonations: CollectionConfig = {
       maxLength: 800,
       admin: {
         description: 'Packaging, allergens, storage, or access instructions.',
+      },
+    },
+    {
+      name: 'donorAccount',
+      type: 'relationship',
+      relationTo: 'users',
+      access: {
+        create: () => false,
+        update: staffOnly,
+      },
+      admin: {
+        position: 'sidebar',
       },
     },
     {

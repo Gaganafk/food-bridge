@@ -2,6 +2,7 @@
 
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import { appAuth } from '@/lib/app-auth'
 
 export type DonationFormState = {
   success: boolean
@@ -64,9 +65,11 @@ export async function submitDonation(
 
   try {
     const payload = await getPayload({ config })
+    const user = await appAuth.currentUser()
     await payload.create({
       collection: 'food-donations',
       overrideAccess: false,
+      user: user ?? undefined,
       data: {
         donorName,
         organizationName: organizationName || undefined,

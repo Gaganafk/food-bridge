@@ -92,6 +92,9 @@ export default function HomePage() {
             <a className="transition hover:text-[#ffc875]" href="#why-it-matters">
               Our mission
             </a>
+            <a className="transition hover:text-[#ffc875]" href="/messages">
+              Messages
+            </a>
           </nav>
           <a
             className="rounded-full bg-[#ef9f35] px-5 py-3 text-sm font-extrabold text-[#153c30] transition hover:bg-[#ffc875]"
@@ -378,6 +381,9 @@ export default function HomePage() {
             </a>
             <a className="transition hover:text-white" href="#for-ngos">
               For NGOs
+            </a>
+            <a className="transition hover:text-white" href="/messages">
+              Messages
             </a>
             <a className="transition hover:text-white" href="/admin">
               Staff admin
