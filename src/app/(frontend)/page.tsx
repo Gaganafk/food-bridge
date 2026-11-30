@@ -95,6 +95,12 @@ export default function HomePage() {
             <a className="transition hover:text-[#ffc875]" href="/messages">
               Messages
             </a>
+            <a className="transition hover:text-[#ffc875]" href="/account">
+              Sign in
+            </a>
+            <a className="transition hover:text-[#ffc875]" href="/staff">
+              Staff
+            </a>
           </nav>
           <a
             className="rounded-full bg-[#ef9f35] px-5 py-3 text-sm font-extrabold text-[#153c30] transition hover:bg-[#ffc875]"
@@ -385,7 +391,10 @@ export default function HomePage() {
             <a className="transition hover:text-white" href="/messages">
               Messages
             </a>
-            <a className="transition hover:text-white" href="/admin">
+            <a className="transition hover:text-white" href="/account">
+              Sign in
+            </a>
+            <a className="transition hover:text-white" href="/staff">
               Staff admin
             </a>
           </div>

@@ -24,9 +24,17 @@ export default async function AccountPage() {
             </span>
             food bridge
           </Link>
-          <Link className="text-sm font-bold text-white/70 transition hover:text-white" href="/">
-            Back to home
-          </Link>
+          <div className="flex items-center gap-5">
+            <Link
+              className="text-sm font-bold text-white/70 transition hover:text-white"
+              href="/staff"
+            >
+              Staff admin
+            </Link>
+            <Link className="text-sm font-bold text-white/70 transition hover:text-white" href="/">
+              Back to home
+            </Link>
+          </div>
         </header>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
