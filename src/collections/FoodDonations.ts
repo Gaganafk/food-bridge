@@ -23,6 +23,9 @@ export const FoodDonations: CollectionConfig = {
           data.status = 'new'
           data.matchedNgo = null
           data.internalNotes = null
+          data.dropAddress = null
+          data.dropLatitude = null
+          data.dropLongitude = null
           data.donorAccount =
             req.user?.collection === 'users' && req.user.role === 'donor' ? req.user.id : null
         }
@@ -109,6 +112,56 @@ export const FoodDonations: CollectionConfig = {
       type: 'textarea',
       required: true,
       maxLength: 500,
+    },
+    {
+      name: 'pickupLatitude',
+      type: 'number',
+      min: -90,
+      max: 90,
+      admin: {
+        description: 'Optional GPS latitude captured from the donor.',
+      },
+    },
+    {
+      name: 'pickupLongitude',
+      type: 'number',
+      min: -180,
+      max: 180,
+      admin: {
+        description: 'Optional GPS longitude captured from the donor.',
+      },
+    },
+    {
+      name: 'dropAddress',
+      type: 'textarea',
+      maxLength: 500,
+      access: {
+        create: staffOnly,
+        update: staffOnly,
+      },
+      admin: {
+        description: 'Confirmed NGO or community drop-off location.',
+      },
+    },
+    {
+      name: 'dropLatitude',
+      type: 'number',
+      min: -90,
+      max: 90,
+      access: {
+        create: staffOnly,
+        update: staffOnly,
+      },
+    },
+    {
+      name: 'dropLongitude',
+      type: 'number',
+      min: -180,
+      max: 180,
+      access: {
+        create: staffOnly,
+        update: staffOnly,
+      },
     },
     {
       name: 'notes',

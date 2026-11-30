@@ -56,6 +56,18 @@ const managementAreas = [
     ),
   },
   {
+    title: 'Reports',
+    text: 'Review safety, pickup, location, conduct, and account reports through resolution.',
+    href: '/admin/collections/reports',
+    accent: 'bg-[#f5dddd] text-[#8c3737]',
+    icon: (
+      <>
+        <path d="M12 3 3.5 19h17L12 3Z" />
+        <path d="M12 9v4m0 3h.01" />
+      </>
+    ),
+  },
+  {
     title: 'Media library',
     text: 'Organise uploaded files and media used by Food Bridge administrators.',
     href: '/admin/collections/media',
@@ -189,6 +201,8 @@ export default async function StaffPage() {
     users,
     conversations,
     messages,
+    reports,
+    openReports,
   ] = await Promise.all([
     payload.count({ collection: 'food-donations', overrideAccess: false, user }),
     payload.count({
@@ -219,6 +233,13 @@ export default async function StaffPage() {
     payload.count({ collection: 'users', overrideAccess: false, user }),
     payload.count({ collection: 'conversations', overrideAccess: false, user }),
     payload.count({ collection: 'messages', overrideAccess: false, user }),
+    payload.count({ collection: 'reports', overrideAccess: false, user }),
+    payload.count({
+      collection: 'reports',
+      overrideAccess: false,
+      user,
+      where: { status: { equals: 'open' } },
+    }),
   ])
 
   const metrics = [
@@ -239,6 +260,7 @@ export default async function StaffPage() {
       value: conversations.totalDocs,
       detail: `${messages.totalDocs} total messages`,
     },
+    { label: 'Reports', value: reports.totalDocs, detail: `${openReports.totalDocs} open` },
   ]
 
   return (
@@ -287,7 +309,7 @@ export default async function StaffPage() {
           </p>
         </div>
 
-        <section className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <section className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {metrics.map((metric) => (
             <article
               className="rounded-[22px] border border-[#dce1d8] bg-white p-5"

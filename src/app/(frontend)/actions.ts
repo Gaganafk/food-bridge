@@ -35,6 +35,10 @@ export async function submitDonation(
   const foodType = text(formData, 'foodType', 30)
   const quantityUnit = text(formData, 'quantityUnit', 20)
   const pickupAddress = text(formData, 'pickupAddress', 500)
+  const pickupLatitudeValue = text(formData, 'pickupLatitude', 30)
+  const pickupLongitudeValue = text(formData, 'pickupLongitude', 30)
+  const pickupLatitude = pickupLatitudeValue ? Number(pickupLatitudeValue) : undefined
+  const pickupLongitude = pickupLongitudeValue ? Number(pickupLongitudeValue) : undefined
   const notes = text(formData, 'notes', 800)
   const quantity = Number(formData.get('quantity'))
   const pickupWindowValue = text(formData, 'pickupWindow', 50)
@@ -54,6 +58,20 @@ export async function submitDonation(
     errors.pickupWindow = 'Choose a future pickup time.'
   }
   if (pickupAddress.length < 8) errors.pickupAddress = 'Enter the full pickup address.'
+  const hasOneCoordinate = pickupLatitude !== undefined || pickupLongitude !== undefined
+  if (
+    hasOneCoordinate &&
+    (pickupLatitude === undefined ||
+      pickupLongitude === undefined ||
+      !Number.isFinite(pickupLatitude) ||
+      !Number.isFinite(pickupLongitude) ||
+      pickupLatitude < -90 ||
+      pickupLatitude > 90 ||
+      pickupLongitude < -180 ||
+      pickupLongitude > 180)
+  ) {
+    errors.pickupLocation = 'Please capture the location again.'
+  }
 
   if (Object.keys(errors).length > 0) {
     return {
@@ -81,6 +99,8 @@ export async function submitDonation(
         quantityUnit: quantityUnit as 'meals',
         pickupWindow: pickupWindow.toISOString(),
         pickupAddress,
+        pickupLatitude,
+        pickupLongitude,
         notes: notes || undefined,
         status: 'new',
       },

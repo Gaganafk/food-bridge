@@ -12,6 +12,7 @@ import { Ngos } from './collections/Ngos'
 import { Users } from './collections/Users'
 import { Conversations } from './collections/Conversations'
 import { Messages } from './collections/Messages'
+import { Reports } from './collections/Reports'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -35,7 +36,18 @@ export default buildFigmaConfig({
     fallbackLanguage: 'en',
     supportedLanguages: { en: adminLanguage },
   },
-  collections: [Admins, Media, Folders, Tags, Users, Ngos, FoodDonations, Conversations, Messages],
+  collections: [
+    Admins,
+    Media,
+    Folders,
+    Tags,
+    Users,
+    Ngos,
+    FoodDonations,
+    Conversations,
+    Messages,
+    Reports,
+  ],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

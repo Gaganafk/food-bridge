@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { submitDonation, type DonationFormState } from './actions'
+import { LocationPicker } from './LocationPicker'
 
 const initialState: DonationFormState = {
   success: false,
@@ -173,6 +174,16 @@ export function DonationForm() {
             <span className="mt-1 block text-xs text-red-700">{state.errors.pickupAddress}</span>
           )}
         </label>
+        <div className="sm:col-span-2">
+          <LocationPicker
+            label="Pin the pickup point"
+            latitudeName="pickupLatitude"
+            longitudeName="pickupLongitude"
+          />
+          {state.errors?.pickupLocation && (
+            <span className="mt-1 block text-xs text-red-700">{state.errors.pickupLocation}</span>
+          )}
+        </div>
         <label className="text-sm font-semibold text-[#24483e] sm:col-span-2">
           Anything we should know? <span className="font-normal text-[#7c877f]">(optional)</span>
           <textarea

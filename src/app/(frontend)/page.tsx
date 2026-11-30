@@ -101,6 +101,9 @@ export default function HomePage() {
             <a className="transition hover:text-[#ffc875]" href="/staff">
               Staff
             </a>
+            <a className="transition hover:text-[#ffc875]" href="/report">
+              Report
+            </a>
           </nav>
           <a
             className="rounded-full bg-[#ef9f35] px-5 py-3 text-sm font-extrabold text-[#153c30] transition hover:bg-[#ffc875]"
@@ -396,6 +399,9 @@ export default function HomePage() {
             </a>
             <a className="transition hover:text-white" href="/staff">
               Staff admin
+            </a>
+            <a className="transition hover:text-white" href="/report">
+              Report an issue
             </a>
           </div>
           <p className="text-xs text-white/45">© {new Date().getFullYear()} Food Bridge</p>

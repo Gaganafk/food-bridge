@@ -166,6 +166,7 @@ export interface Config {
     'food-donations': FoodDonation;
     conversations: Conversation;
     messages: Message;
+    reports: Report;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -183,6 +184,7 @@ export interface Config {
     'food-donations': FoodDonationsSelect<false> | FoodDonationsSelect<true>;
     conversations: ConversationsSelect<false> | ConversationsSelect<true>;
     messages: MessagesSelect<false> | MessagesSelect<true>;
+    reports: ReportsSelect<false> | ReportsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -517,6 +519,20 @@ export interface FoodDonation {
   pickupWindow: string;
   pickupAddress: string;
   /**
+   * Optional GPS latitude captured from the donor.
+   */
+  pickupLatitude?: number | null;
+  /**
+   * Optional GPS longitude captured from the donor.
+   */
+  pickupLongitude?: number | null;
+  /**
+   * Confirmed NGO or community drop-off location.
+   */
+  dropAddress?: string | null;
+  dropLatitude?: number | null;
+  dropLongitude?: number | null;
+  /**
    * Packaging, allergens, storage, or access instructions.
    */
   notes?: string | null;
@@ -609,6 +625,46 @@ export interface Message {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reports".
+ */
+export interface Report {
+  id: string;
+  subject: string;
+  category: 'food-safety' | 'missed-pickup' | 'location' | 'conduct' | 'account' | 'other';
+  description: string;
+  contactEmail?: string | null;
+  reporter?: (string | null) | User;
+  /**
+   * Optional location connected to this report.
+   */
+  locationAddress?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  status: 'open' | 'in-review' | 'resolved' | 'closed';
+  resolutionNotes?: string | null;
+  createdBy?:
+    | ({
+        relationTo: 'admins';
+        value: string | Admin;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: string | User;
+      } | null);
+  updatedBy?:
+    | ({
+        relationTo: 'admins';
+        value: string | Admin;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: string | User;
+      } | null);
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -666,6 +722,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'messages';
         value: string | Message;
+      } | null)
+    | ({
+        relationTo: 'reports';
+        value: string | Report;
       } | null);
   globalSlug?: string | null;
   user:
@@ -901,6 +961,11 @@ export interface FoodDonationsSelect<T extends boolean = true> {
   quantityUnit?: T;
   pickupWindow?: T;
   pickupAddress?: T;
+  pickupLatitude?: T;
+  pickupLongitude?: T;
+  dropAddress?: T;
+  dropLatitude?: T;
+  dropLongitude?: T;
   notes?: T;
   donorAccount?: T;
   status?: T;
@@ -934,6 +999,26 @@ export interface MessagesSelect<T extends boolean = true> {
   conversation?: T;
   sender?: T;
   body?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reports_select".
+ */
+export interface ReportsSelect<T extends boolean = true> {
+  subject?: T;
+  category?: T;
+  description?: T;
+  contactEmail?: T;
+  reporter?: T;
+  locationAddress?: T;
+  latitude?: T;
+  longitude?: T;
+  status?: T;
+  resolutionNotes?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -1023,7 +1108,16 @@ export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
     relatedCollection:
-      'admins' | 'media' | 'folders' | 'tags' | 'users' | 'ngos' | 'food-donations' | 'conversations' | 'messages';
+      | 'admins'
+      | 'media'
+      | 'folders'
+      | 'tags'
+      | 'users'
+      | 'ngos'
+      | 'food-donations'
+      | 'conversations'
+      | 'messages'
+      | 'reports';
     where?:
       | {
           [k: string]: unknown;
@@ -1046,7 +1140,18 @@ export interface CollectionQueryWidget {
 export interface ActivityWidget {
   data?: {
     excludedCollections?:
-      | ('admins' | 'media' | 'folders' | 'tags' | 'users' | 'ngos' | 'food-donations' | 'conversations' | 'messages')[]
+      | (
+          | 'admins'
+          | 'media'
+          | 'folders'
+          | 'tags'
+          | 'users'
+          | 'ngos'
+          | 'food-donations'
+          | 'conversations'
+          | 'messages'
+          | 'reports'
+        )[]
       | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';

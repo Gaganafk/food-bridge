@@ -55,6 +55,12 @@ export default async function MessagesPage({
             food bridge
           </Link>
           <div className="flex items-center gap-4">
+            <Link
+              className="hidden text-xs font-bold text-white/65 transition hover:text-white sm:block"
+              href="/report"
+            >
+              Report an issue
+            </Link>
             <div className="hidden text-right sm:block">
               <p className="text-sm font-bold">{user.name}</p>
               <p className="text-xs capitalize text-white/55">{user.role} account</p>
