@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { DonationForm } from './DonationForm'
 
 const steps = [
@@ -81,7 +82,7 @@ export default function HomePage() {
           </a>
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-8 text-sm font-semibold md:flex"
+            className="hidden items-center gap-6 text-sm font-semibold lg:flex"
           >
             <a className="transition hover:text-[#ffc875]" href="#how-it-works">
               How it works
@@ -89,20 +90,14 @@ export default function HomePage() {
             <a className="transition hover:text-[#ffc875]" href="#for-ngos">
               For NGOs
             </a>
-            <a className="transition hover:text-[#ffc875]" href="#why-it-matters">
-              Our mission
-            </a>
+            <Link className="inline-flex min-h-11 items-center transition hover:text-[#ffc875]" href="/donations">
+              My donations
+            </Link>
             <a className="transition hover:text-[#ffc875]" href="/messages">
               Messages
             </a>
             <a className="transition hover:text-[#ffc875]" href="/account">
               Sign in
-            </a>
-            <a className="transition hover:text-[#ffc875]" href="/staff">
-              Staff
-            </a>
-            <a className="transition hover:text-[#ffc875]" href="/report">
-              Report
             </a>
           </nav>
           <a
@@ -144,9 +139,9 @@ export default function HomePage() {
               </a>
               <a
                 className="rounded-full border border-white/35 px-7 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/10"
-                href="#for-ngos"
+                href="/donations"
               >
-                Partner as an NGO
+                Track my donations
               </a>
             </div>
             <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/20 pt-6 text-sm text-white/80">
@@ -325,8 +320,12 @@ export default function HomePage() {
               Have good food to spare? Let’s move it where it matters.
             </h2>
             <p className="mt-6 text-lg leading-8 text-[#d5e1da]">
-              Share a few details and our team will connect the dots. We’ll confirm the donation
-              before any pickup is scheduled.
+              Share a few details, review your offer, and send it to our team. We’ll confirm the
+              donation before any pickup is scheduled.
+            </p>
+            <p className="mt-4 text-sm leading-6 text-[#d5e1da]">
+              <Link className="inline-flex min-h-11 items-center font-bold text-[#ffc16a] underline underline-offset-4" href="/account">Sign in as a donor</Link>{' '}
+              before submitting if you want to track this offer later.
             </p>
             <div className="mt-9 rounded-2xl border border-white/15 bg-white/5 p-6">
               <p className="text-sm font-extrabold text-[#ffc16a]">Before you submit</p>
@@ -365,9 +364,9 @@ export default function HomePage() {
           </div>
           <a
             className="shrink-0 rounded-full bg-[#153c30] px-8 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#205c49]"
-            href="mailto:partners@foodbridge.org"
+            href="/account"
           >
-            Become a partner
+            Create an acceptor account
           </a>
         </div>
       </section>
@@ -382,6 +381,9 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex flex-wrap gap-6 text-sm font-semibold text-white/65">
+            <Link className="inline-flex min-h-11 items-center transition hover:text-white" href="/donations">
+              My donations
+            </Link>
             <a className="transition hover:text-white" href="#how-it-works">
               How it works
             </a>

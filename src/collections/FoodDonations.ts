@@ -13,13 +13,20 @@ export const FoodDonations: CollectionConfig = {
   },
   access: {
     create: () => true,
-    read: staffOnly,
+    read: ({ req }) => {
+      if (staffOnly({ req })) return true
+      const user = req.user
+      if (user?.collection !== 'users' || user.role !== 'donor' || user.status !== 'active') {
+        return false
+      }
+      return { donorAccount: { equals: user.id } }
+    },
     update: staffOnly,
     delete: staffOnly,
   },
   hooks: {
     beforeValidate: [
-      ({ data, operation, req }) => {
+      ({ data, operation }) => {
         if (operation === 'create' && data) {
           data.status = 'new'
           data.matchedNgo = null
@@ -28,8 +35,18 @@ export const FoodDonations: CollectionConfig = {
           data.dropLatitude = null
           data.dropLongitude = null
           data.dropMapLink = null
+        }
+        return data
+      },
+    ],
+    beforeChange: [
+      ({ data, operation, req }) => {
+        if (operation === 'create') {
+          const user = req.user
           data.donorAccount =
-            req.user?.collection === 'users' && req.user.role === 'donor' ? req.user.id : null
+            user?.collection === 'users' && user.role === 'donor' && user.status === 'active'
+              ? user.id
+              : null
         }
         return data
       },
@@ -244,6 +261,7 @@ export const FoodDonations: CollectionConfig = {
       name: 'internalNotes',
       type: 'textarea',
       access: {
+        read: staffOnly,
         create: staffOnly,
         update: staffOnly,
       },

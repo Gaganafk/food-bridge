@@ -54,7 +54,12 @@ export default async function MessagesPage({
             </span>
             food bridge
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-end gap-x-4">
+            {user.role === 'donor' && (
+              <Link className="inline-flex min-h-11 items-center text-sm font-bold hover:text-[#ffc875] focus-visible:outline-2 focus-visible:outline-offset-4" href="/donations">
+                My donations
+              </Link>
+            )}
             <Link
               className="hidden text-xs font-bold text-white/65 transition hover:text-white sm:block"
               href="/report"

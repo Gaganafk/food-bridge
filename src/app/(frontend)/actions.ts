@@ -9,6 +9,7 @@ export type DonationFormState = {
   success: boolean
   message: string
   errors?: Record<string, string>
+  tracked?: boolean
 }
 
 const text = (formData: FormData, key: string, maxLength: number) => {
@@ -44,7 +45,11 @@ export async function submitDonation(
   const notes = text(formData, 'notes', 800)
   const quantity = Number(formData.get('quantity'))
   const pickupWindowValue = text(formData, 'pickupWindow', 50)
-  const pickupWindow = new Date(pickupWindowValue)
+  const pickupWindow = new Date(
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(pickupWindowValue)
+      ? pickupWindowValue
+      : '',
+  )
 
   const errors: Record<string, string> = {}
   if (donorName.length < 2) errors.donorName = 'Please enter your name.'
@@ -53,7 +58,7 @@ export async function submitDonation(
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter a valid email.'
   if (!allowedFoodTypes.includes(foodType)) errors.foodType = 'Choose a food type.'
   if (!Number.isFinite(quantity) || quantity < 1 || quantity > 100000) {
-    errors.quantity = 'Enter a quantity greater than zero.'
+    errors.quantity = 'Enter a quantity between 1 and 100,000.'
   }
   if (!allowedUnits.includes(quantityUnit)) errors.quantityUnit = 'Choose a unit.'
   if (Number.isNaN(pickupWindow.getTime()) || pickupWindow.getTime() < Date.now() - 300000) {
@@ -76,6 +81,9 @@ export async function submitDonation(
   }
   if (pickupMapLink && !isHttpMapLink(pickupMapLink)) {
     errors.pickupMapLink = 'Enter a valid Google Maps or OpenStreetMap link.'
+  }
+  if (formData.get('safetyConfirmed') !== 'on') {
+    errors.safetyConfirmed = 'Confirm the food is safe to donate before sending.'
   }
 
   if (Object.keys(errors).length > 0) {
@@ -114,7 +122,8 @@ export async function submitDonation(
 
     return {
       success: true,
-      message: 'Your food offer is in. Our rescue team will call you shortly to confirm pickup.',
+      message: 'Your offer has been saved for staff review. No pickup has been scheduled yet.',
+      tracked: user?.role === 'donor' && user.status === 'active',
     }
   } catch {
     return {
