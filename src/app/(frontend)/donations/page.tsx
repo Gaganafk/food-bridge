@@ -116,10 +116,10 @@ export default async function DonationsPage({
     <main className="min-h-screen bg-[#f7f5ec] text-[#153c30]">
       <header className="bg-[#153c30] text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
-          <Link className={`${button} px-0 text-xl`} href="/">food bridge</Link>
+          <Link className={`${button} px-0 text-xl`} href="/" aria-label="Food Bridge dashboard">food bridge</Link>
           <nav aria-label="Donation navigation" className="flex flex-wrap gap-2">
             <Link className={`${button} border border-[#82998d]`} href="/messages">Messages</Link>
-            <Link className={`${button} bg-[#ef9f35] text-[#153c30]`} href="/#donate">Offer food</Link>
+            <Link className={`${button} bg-[#ef9f35] text-[#153c30]`} href="/donate">Offer food</Link>
           </nav>
         </div>
       </header>
@@ -153,7 +153,7 @@ export default async function DonationsPage({
                   <section className="rounded-3xl border border-[#d8e1d4] bg-white p-6 sm:p-8">
                     <h2 className="font-serif text-2xl font-semibold">No offers here yet</h2>
                     <p className="mt-2 text-sm text-[#44574e]">{view === 'all' && page === 1 ? 'Make a food offer while signed in and it will appear here.' : 'Try viewing all offers.'}</p>
-                    <Link className={`${button} mt-5 bg-[#153c30] text-white`} href={view === 'all' && page === 1 ? '/#donate' : href('all')}>{view === 'all' && page === 1 ? 'Make a food offer' : 'View all offers'}</Link>
+                    <Link className={`${button} mt-5 bg-[#153c30] text-white`} href={view === 'all' && page === 1 ? '/donate' : href('all')}>{view === 'all' && page === 1 ? 'Make a food offer' : 'View all offers'}</Link>
                   </section>
                 )}
                 {result.docs.length > 0 && result.totalPages > 1 && (
