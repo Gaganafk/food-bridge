@@ -1,15 +1,13 @@
 # Presentation and live demo
 
-## Slide outline
+## Open before presenting
 
-1. **Title and real team members:** Food Bridge — coordinating surplus food rescues.
-2. **Problem and objective:** Why useful food can go to waste without timely coordination.
-3. **Stakeholders and design:** Show the activity and architecture diagrams from [`DESIGN.md`](DESIGN.md).
-4. **GUI:** Dashboard, new donation form, NGO assignment, and the status table. Add your own screenshots.
-5. **Database:** Show the ER diagram, `schema.sql`, and one `PreparedStatement` in `JdbcStore.java`.
-6. **Java concepts:** Show the abstract `Participant`, overridden `role()`, the `DonationStore` interface, generics, the status enum, and the custom exception.
-7. **Results and limitations:** Show actual test output and briefly distinguish the local Java app from the online website.
-8. **Demo/Q&A:** Follow the script below and explain your individual contributions.
+1. [`SLIDES.html`](SLIDES.html) in a desktop browser. Use the slide numbers or Left/Right arrows. Print to PDF for a backup.
+2. Run `mvn compile exec:java` from `java-desktop/`, and leave Swing open on **Dashboard**. Use only fictional records.
+3. In your IDE, open `Domain.java`, `JdbcStore.java`, `schema.sql`, and `Verification.java`. Use [`README.md`](../README.md) for their exact paths.
+4. Open [`REPORT.md`](REPORT.md), your real screenshots, and your actual terminal test results. Complete the team slots in the slides and [`TEAMWORK.md`](TEAMWORK.md) before the demo.
+
+Follow slides 1–4 before switching to the desktop app on slide 5. Use slides 6–7 for code and test output. On slide 8, give each member time to explain their real contribution. Close with slide 9 and questions.
 
 ## Live demonstration (about five minutes)
 

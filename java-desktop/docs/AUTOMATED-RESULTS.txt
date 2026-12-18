@@ -1,0 +1,24 @@
+PASS: unit: trim required input
+PASS: unit: honor custom length bound
+PASS: unit: prevent skipped workflow steps
+PASS: unit: final statuses cannot be reopened
+PASS: empty database + idempotent schema
+PASS: blank donor
+PASS: zero portions
+PASS: past pickup
+PASS: database rejects duplicate NGO
+PASS: polymorphic participant label
+PASS: create, filter, prepared binding, restart persistence
+PASS: reject workflow jump
+PASS: require matched NGO
+PASS: database rejects an unknown foreign key
+PASS: failed write leaves the original offer unchanged
+PASS: update and join with NGO
+PASS: protect scheduled offer
+PASS: complete collection and delivery
+PASS: closed offer cannot be edited
+PASS: CSV export and escaping
+PASS: export excludes private details
+PASS: cancel without NGO and keep delivered offers separate
+PASS: delete unreviewed offer
+Passed 23 Food Bridge checks.

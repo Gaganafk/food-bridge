@@ -27,11 +27,14 @@ Maven downloads H2 on first use. The app starts on the dashboard. The database i
 | Automated integration and validation checks | [`Verification.java`](src/test/java/org/foodbridge/Verification.java) |
 | Weeks 1–11 rubric checklist and requirements | [`docs/RUBRIC.md`](docs/RUBRIC.md) |
 | Architecture, diagrams and algorithms | [`docs/DESIGN.md`](docs/DESIGN.md) |
+| Written engineering report | [`docs/REPORT.md`](docs/REPORT.md) |
+| Offline presentation slides | [`docs/SLIDES.html`](docs/SLIDES.html) |
 | Demo, presentation and viva | [`docs/PRESENTATION.md`](docs/PRESENTATION.md) |
 | Automated/manual test evidence checklist | [`docs/TESTING.md`](docs/TESTING.md) |
+| Team roles, reviews, and contribution evidence | [`docs/TEAMWORK.md`](docs/TEAMWORK.md) |
 
 The web dashboard is still at `src/app/(frontend)/page.tsx` in the repository root. Use Figma Make Preview or your published web URL to access the web app, not to run Swing.
 
 ## What to submit
 
-From the repository's source files, download or clone the repository and open **`java-desktop/`**. Zip that folder with its sources, `pom.xml`, and `docs/` unless your instructor asks for another format. Add your real team details, screenshots, and presentation slides using the templates. Exclude `target/`, database files, and any real personal records. If allowed, include the website link as supplemental work—not in place of the Java app.
+Extract the coursework download and open **`java-desktop/`**. Start with the 40-point map in [`docs/RUBRIC.md`](docs/RUBRIC.md). Open `docs/SLIDES.html` in a browser and use the slide links or Left/Right arrows; use **Print → Save as PDF** if a presentation file is needed. Edit the clearly marked placeholders before presenting. Add your real team evidence, screenshots, and manual test observations to a local copy. Submit the folder with sources, `pom.xml`, and completed documentation unless the instructor specifies another format. Exclude build output (`target/`), local database files, and real donation records. The website link is supplemental, not a substitute for the Java app.

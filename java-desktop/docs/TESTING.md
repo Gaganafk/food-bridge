@@ -2,7 +2,7 @@
 
 Automated checks in `Verification.java` use a temporary H2 file, reset after each run. The test harness covers empty/idempotent schema, required fields, quantity, pickup time, polymorphic labels, persistence after reopen, status filtering, quote-safe binding, matching, rejected workflow jumps, deletion policy, successful delivery, export escaping/privacy, and allowed deletion. Run `mvn test` from `java-desktop/` and save the actual output as submission evidence.
 
-**Recorded development check:** All 15 checks passed using OpenJDK 21 (`javac --release 17`) with H2 2.3.232 on Linux. This was a direct compile and run of `Verification.java`, not a live Swing session. Repeat the check with Maven and complete the manual tests on your presentation computer.
+**Recorded development check:** All 23 checks passed using OpenJDK 21 (`javac --release 17`) with H2 2.3.232 on Linux. See [`AUTOMATED-RESULTS.txt`](AUTOMATED-RESULTS.txt) for the captured output. This was a direct compile and run of `Verification.java`, not a live Swing session. Repeat the check with Maven and complete the manual tests on your presentation computer.
 
 | Manual Swing check | Expected result | Fill in observed result |
 |---|---|---|

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Bridge — Java project presentation</title>
+<style>
+:root{color-scheme:light;--ink:#153c30;--paper:#f7f5ec;--gold:#ffbf6c;--line:#bdcbbb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;padding:.5rem 1rem;background:#fff;border-bottom:1px solid var(--line)}
+nav strong{margin-right:auto}nav a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--ink);border:1px solid var(--line);border-radius:8px;text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--ink);color:white}a:focus-visible{outline:3px solid #a06728;outline-offset:3px}
+main{max-width:1200px;margin:auto;padding:clamp(1rem,4vw,4rem)}
+section{min-height:62vh;padding:clamp(1.25rem,5vw,4rem);border:1px solid var(--line);border-radius:24px;background:white}
+section[hidden]{display:none}.cover{background:var(--ink);color:white}.cover .kicker{color:var(--gold)}
+.kicker{font-size:.84rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#6e451c;margin:0}
+h1,h2{font-family:Georgia,serif;font-size:clamp(2rem,5vw,4.7rem);line-height:1.02;letter-spacing:-.04em;margin:.4em 0}
+ul,ol{padding-left:1.5rem}li+li{margin-top:.5rem}p{max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.box,pre{margin:0;background:#eaf0e6;border-radius:12px;padding:1rem;color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.89rem}code{font-size:.93em}
+.hint{margin-top:1.4rem;font-size:1rem}
+@media print{nav{display:none}main{padding:0}section,section[hidden]{display:block;break-after:page;min-height:0;border:0;padding:1cm}section:last-child{break-after:auto}.cover{background:white;color:var(--ink)}.cover .kicker{color:#6e451c}}
+</style>
+</head>
+<body>
+<nav aria-label="Slides">
+  <strong>Food Bridge</strong>
+  <a href="#s1" aria-label="1: Title">1</a><a href="#s2" aria-label="2: Problem">2</a><a href="#s3" aria-label="3: Design">3</a>
+  <a href="#s4" aria-label="4: Java OOP">4</a><a href="#s5" aria-label="5: Swing demo">5</a><a href="#s6" aria-label="6: JDBC">6</a>
+  <a href="#s7" aria-label="7: Advanced Java and tests">7</a><a href="#s8" aria-label="8: Collaboration and results">8</a><a href="#s9" aria-label="9: Conclusion and viva">9</a>
+</nav>
+<main>
+  <section id="s1" class="cover" aria-labelledby="h1">
+    <p class="kicker">Engineering project · Java Swing + JDBC</p>
+    <h1 id="h1" tabindex="-1">Food Bridge</h1>
+    <p>A desktop workspace for coordinating surplus food pickups and NGO handoffs.</p>
+    <p><strong>Team:</strong> [add the names of your 3–4 members]</p>
+    <p>[Course / section] · [Presentation date]</p>
+  </section>
+  <section id="s2" aria-labelledby="h2">
+    <p class="kicker">02 · Problem analysis /6</p>
+    <h2 id="h2" tabindex="-1">Good food can go to waste when handoff details are scattered.</h2>
+    <div class="grid">
+      <p class="box"><strong>People</strong><br>Donors provide the details, a coordinator tracks the pickup, and an NGO receives the food.</p>
+      <p class="box"><strong>Requirements</strong><br>Record the offer, validate it, assign an NGO, and keep a traceable delivery status.</p>
+      <p class="box"><strong>Constraints</strong><br>One local operator, one desktop database, no hosted service required.</p>
+    </div>
+  </section>
+  <section id="s3" aria-labelledby="h3">
+    <p class="kicker">03 · Solution design /6</p>
+    <h2 id="h3" tabindex="-1">From a Swing button to a durable record.</h2>
+    <p class="box"><strong>Architecture:</strong> Swing GUI → RescueService → DonationStore → JdbcStore → H2 file</p>
+    <p><strong>Activity:</strong> Enter details → validate → New → assign NGO and schedule → collect → deliver. If validation fails, correct the original form.</p>
+    <p class="hint">Open <a href="DESIGN.md">DESIGN.md</a> for the full architecture, use-case, activity, and database diagrams.</p>
+  </section>
+  <section id="s4" aria-labelledby="h4">
+    <p class="kicker">04 · Java OOP /8</p>
+    <h2 id="h4" tabindex="-1">Model the workflow, then separate storage.</h2>
+    <ul>
+      <li><code>Participant</code> is abstract and owns a private, final name. <code>Donor</code> and <code>Partner</code> override <code>role()</code>.</li>
+      <li><code>displayName()</code> calls the appropriate subtype’s <code>role()</code>. Show a real object in the IDE.</li>
+      <li>Compare overloaded <code>required(...)</code> methods and the two <code>Donation</code> constructors.</li>
+      <li><code>DonationStore</code> is an interface. <code>JdbcStore</code> implements it; the service depends on the interface.</li>
+    </ul>
+  </section>
+  <section id="s5" aria-labelledby="h5">
+    <p class="kicker">05 · Swing GUI /6 · Switch to the desktop app</p>
+    <h2 id="h5" tabindex="-1">Create and validate a food offer.</h2>
+    <ol>
+      <li>Show the dashboard and add a fictional NGO.</li>
+      <li>Enter <strong>Campus Canteen</strong>, <strong>Packed lunches</strong>, and <strong>0</strong> portions. Show the warning.</li>
+      <li>Change to <strong>24</strong> portions, save, then filter and select the new offer.</li>
+      <li>Assign an NGO, schedule pickup, mark collected, then mark delivered.</li>
+    </ol>
+    <p class="hint">Backup evidence: have your actual Swing screenshots ready if the live demo fails.</p>
+  </section>
+  <section id="s6" aria-labelledby="h6">
+    <p class="kicker">06 · JDBC & database /6</p>
+    <h2 id="h6" tabindex="-1">Show create, read, update, and delete.</h2>
+    <div class="grid">
+      <p class="box"><strong>Relationship</strong><br><code>partners.id</code> → <code>donations.partner_id</code><br>One NGO can receive multiple offers.</p>
+      <pre>UPDATE donations
+SET …, status=?, partner_id=?
+WHERE id=? AND status=?</pre>
+    </div>
+    <p>Point to the prepared bindings and the <code>LEFT JOIN</code> in <code>JdbcStore.java</code>. Delete only a NEW demo duplicate, then restart to prove persistence.</p>
+  </section>
+  <section id="s7" aria-labelledby="h7">
+    <p class="kicker">07 · Advanced Java /4</p>
+    <h2 id="h7" tabindex="-1">Prove the system handles invalid cases.</h2>
+    <ul>
+      <li><code>List&lt;Donation&gt;</code>, <code>Optional&lt;Donation&gt;</code>, and the <code>Status</code> enum keep data and workflow typed.</li>
+      <li>Show a number parsing error and a custom <code>ValidationException</code>.</li>
+      <li>Export the CSV and show that it leaves out donor names and pickup addresses.</li>
+      <li>Show <code>Verification.java</code> and your test output, including the rejected foreign key and unchanged record.</li>
+    </ul>
+  </section>
+  <section id="s8" aria-labelledby="h8">
+    <p class="kicker">08 · Teamwork /3 · Report /4</p>
+    <h2 id="h8" tabindex="-1">What each member contributed.</h2>
+    <ul>
+      <li>[Member 1: work, artifact, and handoff]</li><li>[Member 2: work, artifact, and handoff]</li>
+      <li>[Member 3: work, artifact, and handoff]</li><li>[Member 4, if applicable]</li>
+    </ul>
+    <p>Show actual evidence from <a href="TEAMWORK.md">TEAMWORK.md</a> and the tests and conclusions in <a href="REPORT.md">REPORT.md</a>.</p>
+  </section>
+  <section id="s9" aria-labelledby="h9">
+    <p class="kicker">09 · Presentation & demonstration /3</p>
+    <h2 id="h9" tabindex="-1">A traceable handoff, from offer to delivery.</h2>
+    <p>Takeaway: validation keeps bad records out, status rules prevent skipped handoffs, and H2 retains completed work.</p>
+    <p><strong>Limit:</strong> The Java desktop app stores records locally. The web companion is not the Java/JDBC demonstration.</p>
+    <p><strong>Viva:</strong> Why an interface? Why a prepared statement? What happens when a database write fails?</p>
+  </section>
+</main>
+<script>
+const slides = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('nav a')];
+function show(focus = false) {
+  const match = slides.findIndex(slide => '#' + slide.id === location.hash);
+  const index = Math.max(0, match);
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  links.forEach((link, i) => i === index ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current'));
+  if (focus) slides[index].querySelector('h1, h2').focus();
+}
+window.addEventListener('hashchange', () => show(true));
+window.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  const index = slides.findIndex(slide => !slide.hidden);
+  const next = slides[index + (event.key === 'ArrowLeft' ? -1 : 1)];
+  if (next) { event.preventDefault(); location.hash = next.id; }
+});
+show();
+</script>
+</body>
+</html>
