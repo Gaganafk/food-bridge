@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CourseworkDownload } from './CourseworkDownload'
 
 const icons = {
   dashboard: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -105,6 +106,7 @@ export default function DashboardPage() {
             <p className="flex items-center gap-2 text-sm font-semibold"><Icon name="guide" /> New to Food Bridge?</p>
             <Link href="/guide" className={`inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-bold hover:underline ${focus}`}>See how it works <Icon name="arrow" className="size-4" /></Link>
           </div>
+          <CourseworkDownload />
         </main>
       </div>
     </div>
