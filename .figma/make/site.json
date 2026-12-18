@@ -1,4 +1,5 @@
 {
+  "title": "Food Donation Bridge",
   "description": "Connects food donors with NGOs to manage surplus food donations, helping redirect edible food to communities in need and reduce waste.",
   "robots": {
     "index": false
